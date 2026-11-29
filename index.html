@@ -2,358 +2,915 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prasanna S M · Rust engineer for AI data</title>
-<meta name="description" content="Prasanna S M: Rust engineer building a hybrid database for AI workloads, covering storage, vector search, RAG and agent memory. Computer Scientist I at Nuvai AI Solutions.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prasanna S M</title>
+<meta name="description" content="Prasanna S M, backend engineer for the agentic AI era: long-term agent memory, RAG retrieval, vector search and the database engine underneath. Computer Scientist I at Nuvai AI Solutions.">
+<meta name="theme-color" content="#070a09">
+<link rel="canonical" href="https://prasanna37github.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prasanna S M · Backend engineer for agentic AI">
+<meta property="og:description" content="I build the data layer AI agents run on: agent memory, RAG retrieval, vector search and the database engine underneath.">
+<meta property="og:url" content="https://prasanna37github.github.io/portfolio/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a09'/%3E%3Ctext x='10' y='43' font-family='monospace' font-size='30' font-weight='700' fill='%234ade80'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap">
+<script>
+  document.documentElement.classList.add('js');
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');
+</script>
 <style>
-  :root {
-    --bg: #faf8f4; --surface: #ffffff; --ink: #161616; --muted: #6b6760; --line: #e7e2d8;
-    --accent: #e4572e; --accent-2: #2d6a4f; --accent-soft: #fde9e1; --shadow: 0 12px 30px rgba(0,0,0,.06);
-    --font-display: "Georgia", "Times New Roman", serif;
-    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  }
-  [data-theme="dark"] {
-    --bg: #111110; --surface: #1b1b19; --ink: #f2efe8; --muted: #a09b92; --line: #2c2b28;
-    --accent: #ff8a5c; --accent-2: #6fcf97; --accent-soft: #2b1c16; --shadow: 0 12px 30px rgba(0,0,0,.4);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #111110; --surface: #1b1b19; --ink: #f2efe8; --muted: #a09b92; --line: #2c2b28;
-      --accent: #ff8a5c; --accent-2: #6fcf97; --accent-soft: #2b1c16; --shadow: 0 12px 30px rgba(0,0,0,.4);
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font-body); transition: background .3s, color .3s; }
-  a { color: var(--accent); }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
-  section { padding: 84px 0; }
-  h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.15; }
-  h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin-bottom: 10px; }
-  .kicker { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; display: block; }
-  .muted { color: var(--muted); }
+/* Terminal theme: the whole page is one terminal window. Each section is a command and its output. */
+:root {
+  --bg: #070a09;
+  --win: #0b100e;
+  --bar: #0f1613;
+  --line: #1c2823;
+  --ink: #d9e4de;
+  --muted: #8a978f;
+  --dim: #56635c;
+  --green: #4ade80;
+  --cyan: #22d3ee;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --violet: #c084fc;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 0.9375rem/1.7 var(--mono);
+  -webkit-font-smoothing: antialiased;
+  padding: 28px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px));
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(74, 222, 128, .08), transparent 60%),
+    radial-gradient(50rem 30rem at -10% 30%, rgba(34, 211, 238, .05), transparent 60%),
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+}
+/* faint CRT scanlines, static */
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,.022) 0 1px, transparent 1px 3px); }
+a { color: var(--cyan); text-underline-offset: 3px; }
+a:hover { color: var(--green); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3, p { margin: 0; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--green); color: var(--bg); padding: 6px 10px; z-index: 100; }
+.skip:focus { left: 8px; }
 
-  /* Header */
-  header.top { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--bg) 85%, transparent); border-bottom: 1px solid var(--line); }
-  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
-  .brand { font-family: var(--font-mono); font-weight: 600; text-decoration: none; color: var(--ink); }
-  nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: .92rem; }
-  nav a:hover, nav a.active { color: var(--ink); }
-  .theme-btn { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: .85rem; }
-  @media (max-width: 640px) { nav a { display: none; } }
+/* Window */
+.win { max-width: 68rem; margin: 0 auto; background: color-mix(in srgb, var(--win) 94%, transparent); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(74,222,128,.03), 0 0 60px -20px rgba(74,222,128,.15); }
+.titlebar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 16px; padding: 10px 16px;
+  background: color-mix(in srgb, var(--bar) 92%, transparent); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line); border-radius: 12px 12px 0 0; }
+.dots { display: flex; gap: 7px; flex: none; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.dots i:nth-child(2) { background: #febc2e; }
+.dots i:nth-child(3) { background: #28c840; }
+.wtitle { color: var(--dim); font-size: .8125rem; white-space: nowrap; flex: none; }
+.tabs { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { color: var(--muted); text-decoration: none; font-size: .8125rem; padding: 4px 10px; border-radius: 6px; white-space: nowrap; transition: color .2s, background-color .2s; }
+.tabs a:hover { color: var(--ink); background: var(--line); }
+.tabs a.active { color: var(--bg); background: var(--green); }
+@media (max-width: 860px) { .wtitle { display: none; } .tabs { margin-left: 0; } }
 
-  /* Hero */
-  .hero { padding: 96px 0 72px; }
-  .hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); letter-spacing: -.02em; }
-  .hero h1 em { font-style: italic; color: var(--accent); }
-  .lede { font-size: 1.15rem; max-width: 640px; margin-top: 22px; color: var(--muted); }
-  .lede strong { color: var(--ink); }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; background: transparent; cursor: pointer; font-family: inherit; transition: transform .15s, background .15s, color .15s; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn.solid { background: var(--ink); color: var(--bg); }
-  .pill { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; font-family: var(--font-mono); font-size: .8rem; color: var(--accent-2); }
-  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0 var(--accent-2); animation: ping 2s infinite; }
-  @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 60%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+.body { padding: 28px 32px 40px; }
+@media (max-width: 700px) {
+  body { padding-left: 0; padding-right: 0; padding-top: 0; }
+  .win { border-left: 0; border-right: 0; border-radius: 0; }
+  .titlebar { border-radius: 0; }
+  .body { padding: 20px max(16px, env(safe-area-inset-left, 0px)) 32px; }
+}
 
-  /* Stats */
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
-  .stat b { display: block; font-family: var(--font-display); font-size: 2.4rem; color: var(--accent); }
-  .stat span { color: var(--muted); font-size: .9rem; }
+/* Prompt lines */
+.cmd { color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+.ps1 { color: var(--green); font-weight: 700; }
+.path { color: var(--cyan); font-weight: 700; }
+.cmd .t { color: var(--ink); }
+.typing::after, .cursor::after { content: "█"; color: var(--green); margin-left: 1px; }
+.motion .typing::after, .motion .cursor::after { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
 
-  /* Cards */
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 34px; }
-  @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; box-shadow: var(--shadow); transition: transform .25s, border-color .25s; }
-  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
-  .card h3 { font-size: 1.35rem; margin-bottom: 6px; }
-  .card .tag { font-family: var(--font-mono); font-size: .75rem; color: var(--accent); margin-bottom: 10px; display: block; }
-  .card ul { margin: 12px 0 0; padding-left: 18px; }
-  .card li { margin: 6px 0; }
+/* Hero */
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: start; padding-bottom: 24px; }
+@media (max-width: 920px) { .hero { grid-template-columns: 1fr; gap: 28px; } }
+#field { position: absolute; inset: -28px -32px 0; z-index: 0; width: calc(100% + 64px); height: calc(100% + 28px); pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent); mask-image: linear-gradient(to bottom, #000 50%, transparent); opacity: .9; }
+@media (max-width: 700px) { #field { inset: -20px -16px 0; width: calc(100% + 32px); height: calc(100% + 20px); } }
+.hero > * { position: relative; z-index: 1; min-width: 0; }
+.name { font-size: clamp(2.3rem, 7.2vw, 4.4rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.04em; margin: 14px 0 12px;
+  background: linear-gradient(90deg, var(--green), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 22px rgba(74, 222, 128, .25)); }
+.role { color: var(--cyan); font-size: clamp(1rem, 2.2vw, 1.25rem); font-weight: 500; min-height: 1.7em; }
+.role .gt { color: var(--green); }
+.bio { color: var(--muted); margin-top: 16px; max-width: 40rem; }
+.bio b { color: var(--ink); font-weight: 500; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; font: 500 .8125rem/1 var(--mono); text-decoration: none; padding: 10px 14px; border-radius: 6px;
+  border: 1px solid var(--line); color: var(--ink); background: var(--bar); transition: border-color .2s, color .2s, transform .2s, box-shadow .2s; }
+.btn:hover { border-color: var(--green); color: var(--green); transform: translateY(-1px); }
+.btn.primary { background: var(--green); border-color: var(--green); color: var(--bg); font-weight: 700; }
+.btn.primary:hover { color: var(--bg); box-shadow: 0 0 24px -4px rgba(74,222,128,.6); }
+.btn .k { color: var(--dim); }
+.btn.primary .k { color: rgba(7,10,9,.55); }
 
-  /* Experience timeline */
-  .timeline { margin-top: 34px; border-left: 2px solid var(--line); padding-left: 26px; }
-  .timeline details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin-bottom: 16px; position: relative; }
-  .timeline details::before { content: ""; position: absolute; left: -35px; top: 24px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); }
-  .timeline summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: baseline; }
-  .timeline summary::-webkit-details-marker { display: none; }
-  .timeline summary h3 { font-size: 1.3rem; }
-  .timeline summary::after { content: "+"; font-family: var(--font-mono); color: var(--accent); margin-left: 10px; font-size: 1.2rem; }
-  .timeline details[open] summary::after { content: "−"; }
-  .timeline .when { font-family: var(--font-mono); font-size: .82rem; color: var(--muted); }
-  .timeline ul { margin: 14px 0 0; padding-left: 18px; }
-  .timeline li { margin: 8px 0; }
+/* neofetch */
+.neo { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; margin-top: 12px; font-size: .875rem; }
+@media (max-width: 460px) { .neo { grid-template-columns: 1fr; gap: 10px; } .logo { display: none; } }
+.logo { margin: 0; font: 700 .8125rem/1.15 var(--mono); background: linear-gradient(180deg, var(--green), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.info .host { font-weight: 700; }
+.info .host b { color: var(--green); }
+.info .host i { font-style: normal; color: var(--cyan); }
+.info .rule { color: var(--dim); }
+.info dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; }
+.info dt { color: var(--cyan); font-weight: 700; }
+.info dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.ok { color: var(--green); }
+.pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 6px; vertical-align: 1px; }
+.motion .pulse { animation: ping 1.8s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.55); } 80%, 100% { box-shadow: 0 0 0 9px rgba(74,222,128,0); } }
+.swatch { display: flex; margin-top: 10px; }
+.swatch i { width: 22px; height: 12px; }
 
-  /* Skills filter */
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 18px; }
-  .filters button { font: inherit; font-size: .88rem; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
-  .filters button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-  .chip { padding: 10px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: .95rem; transition: opacity .25s, transform .25s; }
-  .chip.dim { opacity: .18; transform: scale(.96); }
-  .chip small { display: block; color: var(--muted); font-size: .72rem; font-family: var(--font-mono); }
+/* Sections */
+.sec { border-top: 1px dashed var(--line); padding-top: 28px; margin-top: 28px; }
+.out { margin-top: 14px; }
+.h { font-size: 1.0625rem; font-weight: 700; color: var(--green); margin-bottom: 14px; }
+.h::before { content: "## "; color: var(--dim); }
+.lead { color: var(--muted); margin-bottom: 16px; max-width: 48rem; }
 
-  /* Contact */
-  .contact { text-align: left; }
-  .contact .big { font-family: var(--font-display); font-size: clamp(1.8rem, 4.5vw, 3rem); margin: 10px 0 24px; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .copy-wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
-  .copy-wrap code { font-family: var(--font-mono); background: var(--surface); border: 1px solid var(--line); padding: 10px 14px; border-radius: 10px; }
+/* experience.md */
+.job { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; align-items: baseline; }
+.job h3 { font-size: 1.125rem; color: var(--ink); font-weight: 700; }
+.when { color: var(--amber); font-size: .8125rem; white-space: nowrap; }
+.org { color: var(--muted); margin: 2px 0 14px; }
+.org b { color: var(--cyan); font-weight: 500; }
+ul.md { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 52rem; }
+ul.md li { position: relative; padding-left: 20px; color: var(--muted); }
+ul.md li::before { content: "-"; position: absolute; left: 2px; color: var(--green); font-weight: 700; }
+ul.md li b { color: var(--ink); font-weight: 500; }
 
-  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: .88rem; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+/* best work cards: problem / fix / result */
+.files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .files { grid-template-columns: 1fr; } }
+.file { border: 1px solid var(--line); border-radius: 8px; background: var(--bar); overflow: hidden; transition: border-color .25s, transform .25s, box-shadow .25s; }
+.file:hover { border-color: color-mix(in srgb, var(--green) 50%, var(--line)); transform: translateY(-2px); box-shadow: 0 12px 30px -18px rgba(74,222,128,.45); }
+.fhead { padding: 10px 14px 0; }
+.area { font-size: .6875rem; text-transform: uppercase; letter-spacing: .12em; color: var(--green); }
+.file h3 { font-size: 1rem; font-weight: 700; color: var(--ink); padding: 4px 14px 10px; }
+.diff { padding: 0 14px 14px; font-size: .8125rem; line-height: 1.6; display: grid; gap: 8px; }
+.diff p { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 8px; color: var(--muted); }
+.diff p > span:first-child { color: var(--dim); font-size: .75rem; line-height: 1.95; }
+.diff .add > span:first-child { color: var(--cyan); }
+.diff .pass { color: var(--ink); }
+.diff .pass > span:first-child { color: var(--green); }
+.diff code { color: var(--amber); font-family: var(--mono); }
+.motion .sec.done .files.settled > .file:hover { transform: translateY(-2px); }
 
-  /* Scroll reveal */
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .pill::before { animation: none; } }
+/* projects */
+.proj + .proj { margin-top: 28px; padding-top: 24px; border-top: 1px dashed var(--line); }
+.proj code { color: var(--amber); font-family: var(--mono); }
+.shot { display: block; margin: 4px 0 16px; max-width: 52rem; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; transition: border-color .25s, box-shadow .25s; }
+.shot:hover { border-color: color-mix(in srgb, var(--green) 50%, var(--line)); box-shadow: 0 12px 30px -18px rgba(74,222,128,.45); }
+.shot img { display: block; width: 100%; height: auto; }
+.res-line { margin-top: 14px; color: var(--ink); max-width: 52rem; border-left: 3px solid var(--green); padding-left: 12px; }
+.res-line b { color: var(--green); }
+.plink { margin-top: 12px; overflow-wrap: anywhere; }
+
+/* products */
+.prods { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 12px; }
+@media (max-width: 420px) { .prods { grid-template-columns: 1fr; } }
+.prod { border: 1px solid var(--line); border-radius: 8px; background: var(--bar); padding: 12px 14px; transition: border-color .25s, transform .25s, box-shadow .25s; }
+.prod:hover { border-color: color-mix(in srgb, var(--cyan) 50%, var(--line)); transform: translateY(-2px); box-shadow: 0 12px 30px -18px rgba(34,211,238,.4); }
+.prod .pp { color: var(--dim); font-size: .75rem; }
+.prod h3 { font-size: .9375rem; color: var(--cyan); margin: 4px 0 6px; }
+.prod p { color: var(--muted); font-size: .8125rem; line-height: 1.6; }
+.prod .tg { margin-top: 8px; font-size: .75rem; color: var(--amber); }
+.prod .res { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: .8125rem; line-height: 1.6; color: var(--ink); }
+.prod .res::before { content: "→ "; color: var(--green); font-weight: 700; }
+.prod .res i { font-style: normal; color: var(--green); }
+.sumline { font-size: clamp(1rem, 2vw, 1.1875rem); color: var(--ink); border-left: 3px solid var(--green); padding: 4px 0 4px 16px; max-width: 52rem; margin-bottom: 18px; }
+.sumline b { color: var(--green); font-weight: 700; }
+.more { color: var(--muted); font-size: .8125rem; margin-top: 14px; }
+.more b { color: var(--ink); font-weight: 500; }
+.motion .sec.done .prods.settled > .prod:hover { transform: translateY(-2px); }
+
+/* tree */
+ul.tree { list-style: none; margin: 0; padding: 0; }
+ul.tree li { display: grid; grid-template-columns: 3.2em 11rem minmax(0, 1fr); gap: 0 8px; padding: 3px 0; border-radius: 4px; transition: background-color .2s; }
+ul.tree li:hover { background: rgba(74,222,128,.05); }
+ul.tree .br { color: var(--dim); }
+ul.tree b { color: var(--cyan); font-weight: 700; }
+ul.tree .c { color: var(--muted); }
+@media (max-width: 760px) { ul.tree li { grid-template-columns: 3.2em minmax(0, 1fr); } ul.tree .c { grid-column: 2; } }
+
+/* toml */
+.code { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; }
+.code dt { color: var(--cyan); white-space: nowrap; }
+.code dt::after { content: " ="; color: var(--dim); }
+.code dd { margin: 0; color: var(--muted); }
+.code dd .s { color: var(--amber); }
+.code dd .p { color: var(--dim); }
+.sect { color: var(--violet); margin-bottom: 8px; display: block; }
+@media (max-width: 560px) { .code { grid-template-columns: 1fr; gap: 0; } .code dd { margin-bottom: 8px; padding-left: 12px; } }
+.tags { color: var(--muted); margin-bottom: 12px; }
+.tags span { color: var(--amber); }
+
+/* contact.sh */
+.links { display: grid; max-width: 44rem; }
+.links a, .links .row { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line); color: var(--ink); text-decoration: none; }
+.links .k { color: var(--dim); }
+.links .k::before { content: "--"; }
+.links .v { overflow-wrap: anywhere; }
+.links a:hover .v { color: var(--green); }
+.links .arr { color: var(--dim); transition: transform .2s, color .2s; }
+.links a:hover .arr { color: var(--green); transform: translate(3px, -3px); }
+.copy { font: 500 .75rem/1 var(--mono); padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--bar); color: var(--muted); cursor: pointer; }
+.copy:hover, .copy.done { color: var(--green); border-color: var(--green); }
+@media (max-width: 460px) { .links a, .links .row { grid-template-columns: 5.5rem minmax(0, 1fr) auto; } }
+
+/* interactive shell */
+.shell { margin-top: 6px; border: 1px solid var(--line); border-radius: 8px; background: #050807; padding: 12px 14px; cursor: text; }
+.sh-out { max-height: 320px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; font-size: .875rem; }
+.sh-out .err { color: var(--red); }
+.sh-out .hi { color: var(--green); }
+.sh-out .dim { color: var(--muted); }
+.sh-line { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+.sh-line label { flex: none; }
+#sh-in { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink); font: 400 16px/1.6 var(--mono); caret-color: var(--green); padding: 0; }
+#sh-in::placeholder { color: var(--dim); }
+.hint { color: var(--dim); font-size: .8125rem; margin-top: 8px; }
+.hint kbd { font: inherit; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+
+.exit { color: var(--dim); margin-top: 32px; font-size: .8125rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+/* vim-like status line */
+.status { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: stretch; font-size: .75rem; line-height: 26px; background: var(--bar); border-top: 1px solid var(--line); color: var(--muted); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.status .mode { background: var(--green); color: var(--bg); font-weight: 800; padding: 0 12px; flex: none; }
+.status .file-s { padding: 0 12px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.status .right { margin-left: auto; display: flex; flex: none; }
+.status .right span { padding: 0 12px; border-left: 1px solid var(--line); }
+.status .pct { background: var(--line); color: var(--ink); }
+@media (max-width: 560px) { .status .enc, .status .clock { display: none; } }
+
+/* Motion: content is visible by default; these hidden states only apply when JS + motion are on */
+.motion .step { opacity: 0; transform: translateY(8px); transition: opacity .55s cubic-bezier(.2,.7,.2,1), transform .55s cubic-bezier(.2,.7,.2,1); }
+.motion .step.show { opacity: 1; transform: none; }
+.motion .sec .out { opacity: 0; transform: translateY(10px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
+.motion .sec.done .out { opacity: 1; transform: none; }
+.motion .stagger > * { opacity: 0; transform: translateY(10px); transition: opacity .5s cubic-bezier(.2,.7,.2,1), transform .5s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 60ms + 120ms); }
+.motion .sec.done .stagger > * { opacity: 1; transform: none; }
+.motion .stagger.settled > * { transition: border-color .25s, transform .25s, box-shadow .25s, background-color .2s; transition-delay: 0s; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top">prasanna.sm</a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-      <button class="theme-btn" id="theme" type="button" aria-label="Toggle dark mode">Dark</button>
+<div class="win">
+  <header class="titlebar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="wtitle" aria-hidden="true">prasanna@agentic: ~/portfolio — zsh</span>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#top">whoami</a>
+      <a href="#experience">experience</a>
+      <a href="#best">best-work</a>
+      <a href="#products">products</a>
+      <a href="#project">projects</a>
+      <a href="#work">work</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+      <a href="#shell">shell</a>
     </nav>
-  </div>
-</header>
+  </header>
 
-<main id="top">
-  <div class="wrap hero">
-    <span class="kicker reveal">Bengaluru, India · Software engineer</span>
-    <h1 class="reveal">Prasanna S M<br><em>builds the engine</em> under AI apps.</h1>
-    <p class="lede reveal">
-      <strong>Computer Scientist I at Nuvai AI Solutions.</strong> I work on a hybrid database for AI workloads: storage engine, vector search, RAG retrieval and long-term memory for AI agents. I fix the hard bugs, ship the APIs, and write the tests that prove it works.
-    </p>
-    <div class="cta reveal">
-      <a class="btn solid" href="https://drive.google.com/file/d/1KlG3q7KXmbC9uxpF56Rs7edjCL5AZbVn/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
-      <a class="btn" href="#contact">Get in touch</a>
+  <main class="body" id="main">
+    <div class="hero" id="top">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div>
+        <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" id="c-whoami" data-type>whoami</span></p>
+        <h1 class="name step" id="h-name">Prasanna S M</h1>
+        <p class="role"><span class="gt" aria-hidden="true">&gt; </span><span id="h-role" data-type>Backend engineer for the agentic AI era.</span></p>
+        <p class="bio step" id="h-bio"><b>Computer Scientist I at Nuvai AI Solutions.</b> I work across a dozen products: AI databases, agent memory, AI-agent tooling, high-performance math and backend services. I fix the hard bugs, ship the APIs, and write the tests that prove it works.</p>
+        <div class="actions step" id="h-actions">
+          <a class="btn primary" href="#contact"><span class="k">$</span> ./get-in-touch</a>
+          <a class="btn" href="https://drive.google.com/file/d/1KlG3q7KXmbC9uxpF56Rs7edjCL5AZbVn/view?usp=sharing" target="_blank" rel="noopener">resume.pdf <span class="k">↓</span></a>
+          <a class="btn" href="https://github.com/Prasanna37github" target="_blank" rel="noopener">github <span class="k">↗</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/prasanna2005/" target="_blank" rel="noopener">linkedin <span class="k">↗</span></a>
+        </div>
+      </div>
+
+      <div>
+        <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" id="c-neo" data-type>neofetch</span></p>
+        <div class="neo step" id="h-neo">
+<pre class="logo" aria-hidden="true">
+ ██████╗
+ ██╔══██╗
+ ██████╔╝
+ ██╔═══╝
+ ██║
+ ╚═╝
+
+  &gt;_ agentic
+</pre>
+          <div class="info" aria-label="Quick facts">
+            <div class="host"><b>prasanna</b>@<i>agentic</i></div>
+            <div class="rule" aria-hidden="true">----------------</div>
+            <dl>
+              <dt>role</dt><dd>Computer Scientist I</dd>
+              <dt>company</dt><dd>Nuvai AI Solutions</dd>
+              <dt>since</dt><dd>Dec 2025</dd>
+              <dt>focus</dt><dd>Agentic AI · Agent memory · RAG</dd>
+              <dt>products</dt><dd>12+ across AI, data &amp; backend</dd>
+              <dt>stack</dt><dd>Rust · Tokio · gRPC · Redis</dd>
+              <dt>degree</dt><dd>B.E. CSE, 2026</dd>
+              <dt>cgpa</dt><dd>8.6 / 10</dd>
+              <dt>location</dt><dd>Bengaluru, India</dd>
+              <dt>status</dt><dd class="ok"><span class="pulse" aria-hidden="true"></span>open to roles</dd>
+            </dl>
+            <div class="swatch" aria-hidden="true"><i style="background:#1c2823"></i><i style="background:#f87171"></i><i style="background:#4ade80"></i><i style="background:#fbbf24"></i><i style="background:#60a5fa"></i><i style="background:#c084fc"></i><i style="background:#22d3ee"></i><i style="background:#d9e4de"></i></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="pill reveal">open to roles · Rust, backend & AI infrastructure</div>
-  </div>
 
-  <section class="wrap" aria-labelledby="stats-h">
-    <span class="kicker reveal">By the numbers</span>
-    <div class="stats">
-      <div class="stat reveal"><b data-count="19">0</b><span>pull requests</span></div>
-      <div class="stat reveal"><b data-count="21">0</b><span>bugs &amp; features filed</span></div>
-      <div class="stat reveal"><b data-count="45" data-suffix="+">0</b><span>commits in Rust</span></div>
-      <div class="stat reveal"><b data-count="20" data-suffix="+">0</b><span>defects reported</span></div>
-    </div>
-  </section>
-
-  <section class="wrap" id="work" aria-labelledby="work-h">
-    <span class="kicker reveal">Experience</span>
-    <h2 class="reveal" id="work-h">Where I work</h2>
-    <div class="timeline">
-      <details open class="reveal">
-        <summary>
-          <h3>Computer Scientist I · Nuvai AI Solutions</h3>
-          <span class="when">Dec 2025 – Present · Bengaluru</span>
-        </summary>
-        <ul>
-          <li>Core engineer on a <strong>Rust hybrid database for AI workloads</strong> that combines graph, vector and key-value storage under ACID transactions.</li>
-          <li>Hardened the <strong>RAG retrieval pipeline</strong>: atomic chunk writes and deletes to remove race conditions, plus fixes to context expansion around search hits.</li>
-          <li>Built <strong>long-term memory for AI agents</strong>: persistent typed facts on the B-tree engine, time-to-live expiry, and a reinforcement API that strengthens facts across sessions.</li>
-          <li>Found and fixed correctness bugs in the <strong>storage and query engines</strong>: index key decoding, write-ahead-log safety checks, graph pattern matching and vector ID resolution.</li>
-          <li>Set up <strong>RAG quality evaluation</strong> with the public FRAMES and RAGBench benchmarks.</li>
-          <li>Aligned the gRPC / Protobuf contracts across the Rust SDK, Python SDK and REST API.</li>
+    <section class="sec" id="experience" aria-labelledby="exp-h">
+      <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" data-type>cat experience.md</span></p>
+      <div class="out">
+        <h2 class="h" id="exp-h">Experience</h2>
+        <div class="job"><h3>Computer Scientist I</h3><span class="when">Dec 2025 → present</span></div>
+        <p class="org"><b>Nuvai AI Solutions</b> · Bengaluru, Karnataka</p>
+        <ul class="md stagger">
+          <li>Engineer across <b>12+ products</b>: two AI databases, a learning platform, AI-agent tooling, a SIMD math library, billing and admin backends.</li>
+          <li>Core engineer on a <b>Rust database for AI workloads</b>: graph, vector and key-value data under ACID transactions.</li>
+          <li>Built <b>long-term memory for AI agents</b>: facts that survive restarts, expire on time, get stronger with use, and turn repeated episodes into lasting knowledge.</li>
+          <li>Hardened <b>RAG retrieval</b>: race-free chunk storage, complete context around search hits, and evaluation on public benchmarks (FRAMES, RAGBench).</li>
+          <li>Fixed <b>silent data-loss bugs</b> in the storage and query engines: an index that rebuilt empty, a codec that changed data on read, incomplete graph-path results, rows that were never deleted.</li>
+          <li>Built a <b>cross-CPU SIMD math layer</b> (AVX-512, AVX2, NEON, SVE2, WebAssembly) with accuracy-tested math functions.</li>
+          <li>Shipped <b>backend and agent tooling</b>: gRPC services, credit enforcement over Redis, and protocol and safety fixes for an AI-agent tool server (MCP).</li>
+          <li>Every fix ships with a test that <b>fails before and passes after</b>: regression, property-based, concurrent or end-to-end.</li>
         </ul>
-      </details>
-      <details class="reveal">
-        <summary>
-          <h3>B.E. Computer Science and Engineering</h3>
-          <span class="when">2022 – 2026 · Erode</span>
-        </summary>
-        <ul>
-          <li>Government College of Engineering, Erode, Tamil Nadu. CGPA <strong>8.6 / 10</strong>.</li>
+      </div>
+    </section>
+
+    <section class="sec" id="best" aria-labelledby="best-h">
+      <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" data-type>cat best-work.md</span></p>
+      <div class="out">
+        <h2 class="h" id="best-h">Best work</h2>
+        <p class="lead">The hardest problems I solved, and how.</p>
+        <div class="files stagger">
+          <article class="file">
+            <div class="fhead"><span class="area">agent memory</span></div>
+            <h3>Memory that survives a restart</h3>
+            <div class="diff">
+              <p class="del"><span>problem</span><span>AI agents forgot everything when the process restarted.</span></p>
+              <p class="add"><span>fix</span><span>Save facts to the B-tree engine: snapshot under the lock, release it, then write one atomic batch, so agents are never blocked.</span></p>
+              <p class="pass"><span>result</span><span>8 threads writing while a flush runs</span></p>
+            </div>
+          </article>
+          <article class="file">
+            <div class="fhead"><span class="area">agent tools</span></div>
+            <h3>A safer tool server for AI agents</h3>
+            <div class="diff">
+              <p class="del"><span>problem</span><span>An MCP server (how AI agents call tools) needed standard protocol errors and clear limits on what agents can run.</span></p>
+              <p class="add"><span>fix</span><span>Correct JSON-RPC 2.0 errors, every tool exposed, optional auth, rate limits, and a safety filter for shell commands.</span></p>
+              <p class="pass"><span>result</span><span>full manual protocol test pass</span></p>
+            </div>
+          </article>
+          <article class="file">
+            <div class="fhead"><span class="area">rag storage</span></div>
+            <h3>No more orphan rows in RAG storage</h3>
+            <div class="diff">
+              <p class="del"><span>problem</span><span>A read and a later write ran in separate steps, so two writers racing could leave rows nothing points to.</span></p>
+              <p class="add"><span>fix</span><span>A new “lock the key, then read it” call. Batches lock keys in sorted order (no deadlocks) and retry with backoff.</span></p>
+              <p class="pass"><span>result</span><span>0 failures across 15 repeated runs</span></p>
+            </div>
+          </article>
+          <article class="file">
+            <div class="fhead"><span class="area">storage engine</span></div>
+            <h3>An index that rebuilt empty, with no error</h3>
+            <div class="diff">
+              <p class="del"><span>problem</span><span>Keys were stored in two widths (8 and 16 bytes); the rebuild read only one and skipped the rest silently.</span></p>
+              <p class="add"><span>fix</span><span>Decode by real key length and count skipped rows. The root-cause hunt found a second hidden no-op too.</span></p>
+              <p class="pass"><span>result</span><span>round-trip test on the default setup</span></p>
+            </div>
+          </article>
+          <article class="file">
+            <div class="fhead"><span class="area">performance</span></div>
+            <h3>One fast math API for every CPU</h3>
+            <div class="diff">
+              <p class="del"><span>problem</span><span>Intel, ARM and WebAssembly each have different vector instructions, and even disagree on argument order.</span></p>
+              <p class="add"><span>fix</span><span>One select/mask API over 6 instruction sets, plus 19 math functions in f32 and f64.</span></p>
+              <p class="pass"><span>result</span><span>within 2 ULP of the standard library · no slowdowns above 2%</span></p>
+            </div>
+          </article>
+          <article class="file">
+            <div class="fhead"><span class="area">backend</span></div>
+            <h3>Access stops when credits run out</h3>
+            <div class="diff">
+              <p class="del"><span>problem</span><span>The login service had to learn right away when a customer used up their credits.</span></p>
+              <p class="add"><span>fix</span><span>Publish one Redis event, at most once per user per day (SET NX EX). If Redis is down, log it and never fail the request.</span></p>
+              <p class="pass"><span>result</span><span>integration tests against real Redis</span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="products" aria-labelledby="prod-h">
+      <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" data-type>ls ~/products/</span></p>
+      <div class="out">
+        <h2 class="h" id="prod-h">Products I work on</h2>
+        <p class="lead">At Nuvai I work across many products. The names are private, so here is what each one is and what I did.</p>
+        <div class="prods stagger">
+          <article class="prod">
+            <div class="pp">~/products/knowledge-graph-db</div>
+            <h3>AI-native knowledge-graph database</h3>
+            <p>Built the agent-memory layer: episodes consolidate into lasting facts, goal scheduling with cycle detection, execution traces, top-k vector memory. Fixed silent data loss between the RDF layer and storage, and a lock that deadlocked itself.</p>
+            <div class="tg">Rust · Tokio · RDF · vector search</div>
+            <p class="res">Agents now keep and refine what they learn across sessions. <i>Learned:</i> memory is a pipeline (capture, consolidate, forget), not a table.</p>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/hybrid-db-engine</div>
+            <h3>Hybrid database engine for AI workloads</h3>
+            <p>Storage and query correctness (empty index, lossy codec, leaked MVCC rows, incomplete graph paths), durable agent facts, race-free RAG chunk store, one shared API contract for REST and gRPC.</p>
+            <div class="tg">Rust · B-tree · WAL · MVCC · gRPC</div>
+            <p class="res">Bugs that hid data now fail loudly, each pinned by a test. <i>Learned:</i> the dangerous bugs never crash; they return a slightly wrong answer.</p>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/learning-platform</div>
+            <h3>Learning platform for a graph database</h3>
+            <p>Like Duolingo for a database: YAML lessons with prerequisite checks, pluggable graders, a sandboxed live-query runner, crash-safe sessions, and a CLI/REPL. 7 tracks, 120+ tests.</p>
+            <div class="tg">Rust · clap · axum · serde</div>
+            <p class="res">New users learn the database by doing, with instant grading. <i>Learned:</i> crash-safe saves (temp file, fsync, rename) and stack-safe graph checks.</p>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/simd-math</div>
+            <h3>Cross-CPU SIMD math library</h3>
+            <p>One API over AVX-512, AVX2, SSE4.1, NEON, SVE2 and WebAssembly. 19 math functions within 2 ULP, compile-time fast/accurate precision, precise and complex numbers, auto-diff, vectorized sort.</p>
+            <div class="tg">Rust · intrinsics · const generics · Criterion</div>
+            <p class="res">The same code runs fast on Intel, ARM and in the browser. <i>Learned:</i> measure accuracy in ULP, and trust only benchmarked speed.</p>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/agent-tool-server</div>
+            <h3>Tool server for AI agents (MCP)</h3>
+            <p>Made the server follow JSON-RPC 2.0 correctly, exposed every tool, and added optional auth, rate limits and a safety filter for shell commands agents can run.</p>
+            <div class="tg">MCP · JSON-RPC 2.0 · security</div>
+            <p class="res">Agents get every tool, with clear errors and safe limits. <i>Learned:</i> every tool an agent can call is an attack surface; guard it.</p>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/agent-sandbox</div>
+            <h3>Sandboxed code execution for agents</h3>
+            <p>Isolation with seccomp and AppArmor, cgroup-v2 pause and resume, a priority job queue and per-tenant budgets. Tuned resource limits so heavy workloads pass in most supported languages.</p>
+            <div class="tg">Linux · seccomp · AppArmor · cgroups</div>
+            <p class="res">Untrusted agent code runs isolated, pausable and on a budget. <i>Learned:</i> real isolation is layers: syscalls, profiles, cgroups.</p>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/billing-platform</div>
+            <h3>Billing and credits backend</h3>
+            <p>Access stops the moment credits run out (Redis event, once per user per day, never fails a request). A safe pricing migration with rollback and safety tests. Benchmarked metering cost.</p>
+            <div class="tg">Rust · Axum · Redis · PostgreSQL</div>
+            <p class="res">Access follows credits fast, and billing never breaks a request. <i>Learned:</i> idempotency with SET NX EX, and best-effort side effects.</p>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/admin-console</div>
+            <h3>Admin and monitoring console</h3>
+            <p>Turned unused protobuf contracts into running gRPC services next to the HTTP server, with token auth, graceful shutdown and correct status codes. Analytics on PostgreSQL.</p>
+            <div class="tg">Rust · tonic · gRPC · PostgreSQL</div>
+            <p class="res">Contracts that only existed on paper became running services. <i>Learned:</i> graceful shutdown and correct status codes are features too.</p>
+          </article>
+          <article class="prod">
+            <div class="pp">~/products/llm-sdk</div>
+            <h3>Unified LLM client SDK</h3>
+            <p>A deterministic mock LLM provider: response queues, call recording, seeded randomness and multi-turn chats, so tests give the same result every time with no network.</p>
+            <div class="tg">Rust · testing · LLM APIs</div>
+            <p class="res">AI tests became repeatable and free to run. <i>Learned:</i> make the non-deterministic part swappable, then test everything else.</p>
+          </article>
+        </div>
+        <p class="more">+ also: <b>a Rust wrapper for an open-source antivirus engine</b> (zero-copy and in-memory scans), <b>shell integrations</b> for a command-fixing CLI and <b>graph layouts</b> (hypergraph, treemap, sunburst).</p>
+      </div>
+    </section>
+
+    <section class="sec" id="summary" aria-labelledby="sum-h">
+      <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" data-type>cat summary.md</span></p>
+      <div class="out">
+        <h2 class="h" id="sum-h">In short</h2>
+        <p class="sumline">I build the backend AI agents depend on: <b>memory, retrieval, tools, sandboxes</b> and the <b>database underneath</b>. And I make it correct: every fix ships with a test that fails before and passes after.</p>
+        <ul class="md stagger">
+          <li><b>Quiet bugs are the dangerous ones.</b> An empty index, a value that changes type, a missing column: none of them crash. I hunt them down to the root cause.</li>
+          <li><b>Measure, don't guess.</b> One race condition had two convincing theories before the real one. Only a test that failed every time told the truth.</li>
+          <li><b>Respect the constraints.</b> On-disk formats and dependency rules exist for a reason. I fix problems inside them, not around them.</li>
+          <li><b>Range.</b> Databases, agent memory, AI-agent tooling, SIMD math and backend services: comfortable from CPU instructions up to APIs.</li>
         </ul>
-      </details>
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <section class="wrap" id="projects" aria-labelledby="proj-h">
-    <span class="kicker reveal">Project</span>
-    <h2 class="reveal" id="proj-h">Things I've built</h2>
-    <div class="grid2">
-      <article class="card reveal">
-        <span class="tag">Python · MySQL · React</span>
-        <h3>Prok</h3>
-        <p class="muted">A LinkedIn-style professional networking platform.</p>
-        <ul>
-          <li>Python backend on a MySQL relational database</li>
-          <li>Responsive React frontend</li>
-          <li>Sign-up, login, user profiles and a content feed</li>
+    <section class="sec" id="work" aria-labelledby="work-h">
+      <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" data-type>tree ~/work</span></p>
+      <div class="out">
+        <h2 class="h" id="work-h">What I work on</h2>
+        <ul class="tree stagger">
+          <li><span class="br">├──</span><b>agent-memory/</b><span class="c">Facts that persist, expire, strengthen with use, and consolidate into knowledge.</span></li>
+          <li><span class="br">├──</span><b>agent-tools/</b><span class="c">MCP tool servers and sandboxed code execution for AI agents.</span></li>
+          <li><span class="br">├──</span><b>rag/</b><span class="c">Chunk storage, vector and hybrid search, context expansion, evaluation.</span></li>
+          <li><span class="br">├──</span><b>storage-engine/</b><span class="c">B-tree, write-ahead log, MVCC, indexes. Bugs where data is lost or read wrong.</span></li>
+          <li><span class="br">├──</span><b>simd-math/</b><span class="c">Vector math across Intel, ARM and WebAssembly CPUs.</span></li>
+          <li><span class="br">├──</span><b>backend/</b><span class="c">gRPC, REST, Redis and PostgreSQL services.</span></li>
+          <li><span class="br">└──</span><b>testing/</b><span class="c">Regression, property-based, concurrent and end-to-end tests.</span></li>
         </ul>
-        <p style="margin:16px 0 0"><a href="https://github.com/Prasanna37github" target="_blank" rel="noopener">See the code →</a></p>
-      </article>
-      <article class="card reveal">
-        <span class="tag">Rust · AI infrastructure</span>
-        <h3>Agent memory &amp; RAG</h3>
-        <p class="muted">Storage and retrieval features on a hybrid database for AI workloads.</p>
-        <ul>
-          <li>Typed-fact memory with expiry and reinforcement</li>
-          <li>Atomic chunk storage for retrieval</li>
-          <li>Regression, property-based and end-to-end tests</li>
-        </ul>
-      </article>
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <section class="wrap" id="skills" aria-labelledby="skills-h">
-    <span class="kicker reveal">Skills</span>
-    <h2 class="reveal" id="skills-h">Tools of the trade</h2>
-    <div class="filters" role="group" aria-label="Filter skills">
-      <button class="on" data-filter="all" type="button">All</button>
-      <button data-filter="lang" type="button">Languages</button>
-      <button data-filter="ai" type="button">AI backend</button>
-      <button data-filter="sys" type="button">Systems</button>
-      <button data-filter="web" type="button">APIs &amp; web</button>
-    </div>
-    <div class="chips" id="chips">
-      <div class="chip" data-cat="lang">Rust<small>language</small></div>
-      <div class="chip" data-cat="lang">Python<small>language</small></div>
-      <div class="chip" data-cat="lang">Java<small>language</small></div>
-      <div class="chip" data-cat="lang">C<small>language</small></div>
-      <div class="chip" data-cat="lang">JavaScript<small>language</small></div>
-      <div class="chip" data-cat="lang">SQL<small>language</small></div>
-      <div class="chip" data-cat="ai">RAG pipelines<small>AI backend</small></div>
-      <div class="chip" data-cat="ai">Vector &amp; hybrid search<small>AI backend</small></div>
-      <div class="chip" data-cat="ai">Agent memory<small>AI backend</small></div>
-      <div class="chip" data-cat="ai">FRAMES · RAGBench<small>evaluation</small></div>
-      <div class="chip" data-cat="sys">B-trees &amp; WAL<small>systems</small></div>
-      <div class="chip" data-cat="sys">ACID transactions<small>systems</small></div>
-      <div class="chip" data-cat="sys">Concurrency<small>systems</small></div>
-      <div class="chip" data-cat="web">gRPC · Protobuf<small>APIs</small></div>
-      <div class="chip" data-cat="web">REST · Axum<small>APIs</small></div>
-      <div class="chip" data-cat="web">React · Next.js<small>frontend</small></div>
-      <div class="chip" data-cat="web">Docker · Linux<small>tools</small></div>
-      <div class="chip" data-cat="web">Git · GitHub<small>tools</small></div>
-    </div>
-  </section>
+    <section class="sec" id="project" aria-labelledby="proj-h">
+      <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" data-type>ls ~/projects/</span></p>
+      <div class="out">
+        <h2 class="h" id="proj-h">Projects</h2>
 
-  <section class="wrap contact" id="contact" aria-labelledby="contact-h">
-    <span class="kicker reveal">Contact</span>
-    <h2 class="reveal" id="contact-h">Hiring for Rust, backend or AI infrastructure?</h2>
-    <p class="big reveal">Let's talk.</p>
-    <div class="copy-wrap reveal">
-      <code id="email">prasannasenthilkumaran05@gmail.com</code>
-      <button class="btn" id="copy" type="button">Copy email</button>
-    </div>
-    <div class="links reveal" style="margin-top:26px">
-      <a class="btn" href="https://www.linkedin.com/in/prasanna2005/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="https://github.com/Prasanna37github" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn" href="https://leetcode.com/u/prasanna2k05/" target="_blank" rel="noopener">LeetCode ↗</a>
-    </div>
-  </section>
-</main>
+        <article class="proj">
+          <div class="job"><h3>Tailscale File Transfer</h3><span class="when">open source · MIT</span></div>
+          <p class="org">Drag and drop files between <b>any two remote machines</b> on a private Tailscale network, from one browser tab. No cloud, no <code>scp</code> paths to remember.</p>
+          <p class="tags">stack: <span>Python (stdlib only)</span> · <span>HTML/JS</span> · <span>SSH</span> · <span>rsync</span> · <span>Tailscale</span></p>
+          <a class="shot" href="https://github.com/Prasanna-nuvai/tailscale-file-transfer" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/Prasanna-nuvai/tailscale-file-transfer/HEAD/docs/screenshot-dark.png" alt="Two machines side by side in the browser; files dragged from one to the other" loading="lazy" width="1200" height="750"></a>
+          <ul class="md stagger">
+            <li><b>Any machine to any machine:</b> pick FROM and TO. Machine A to B streams a tar straight through the server, so nothing is stored in between.</li>
+            <li><b>Built for remote work:</b> rsync over SSH with live progress, speed and resume; search by name; image previews; drag out to your desktop.</li>
+            <li><b>Knows the network:</b> lists every machine from <code>tailscale status</code> with online/offline. Connect a new machine by typing its password once: it installs an SSH key and forgets the password.</li>
+            <li><b>Security in layers:</b> listens only on the Tailscale IP, secret token with a constant-time check, paths locked to a shared folder, sandboxed previews.</li>
+            <li><b>Small on purpose:</b> one Python file (~1,000 lines, no dependencies) and one HTML file. Runs on Linux, macOS and a Raspberry Pi.</li>
+          </ul>
+          <p class="res-line"><b>Why I built it:</b> I work on remote machines every day, and moving one file between them was always slower than it should be. Now it's one drag.</p>
+          <p class="plink"><a href="https://github.com/Prasanna-nuvai/tailscale-file-transfer" target="_blank" rel="noopener">→ github.com/Prasanna-nuvai/tailscale-file-transfer</a></p>
+        </article>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Prasanna S M</span>
-    <span>Tamil Nadu, India</span>
-  </div>
-</footer>
+        <article class="proj">
+          <div class="job"><h3>Prok: professional networking platform</h3></div>
+          <p class="org">A LinkedIn-style full-stack social platform for networking, sharing posts and career growth.</p>
+          <p class="tags">stack: <span>Python</span> · <span>MySQL</span> · <span>React</span> · <span>Cursor</span></p>
+          <ul class="md stagger">
+            <li>Built a Python backend on a MySQL relational database, with a responsive React frontend.</li>
+            <li>Implemented sign-up and login, user profiles, and a content feed.</li>
+            <li>Used Cursor for code generation, debugging and refactoring to move from idea to working app faster.</li>
+          </ul>
+          <p class="plink"><a href="https://github.com/Prasanna37github" target="_blank" rel="noopener">→ see the code on GitHub</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="skills" aria-labelledby="skills-h">
+      <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" data-type>cat skills.toml</span></p>
+      <div class="out">
+        <h2 class="h" id="skills-h">Skills</h2>
+        <span class="sect" aria-hidden="true">[skills]</span>
+        <dl class="code">
+          <dt>languages</dt><dd><span class="p">[</span><span class="s">C, Java, Python, Rust, TypeScript, SQL, Bash/Zsh</span><span class="p">]</span></dd>
+          <dt>rust</dt><dd><span class="p">[</span><span class="s">Tokio, traits &amp; generics, const generics, feature flags, workspaces, unsafe isolation, FFI (bindgen), serde, rkyv, thiserror</span><span class="p">]</span></dd>
+          <dt>agentic_ai</dt><dd><span class="p">[</span><span class="s">agent memory, multi-agent systems, MCP / JSON-RPC tool servers, sandboxed execution, mock LLM providers</span><span class="p">]</span></dd>
+          <dt>rag</dt><dd><span class="p">[</span><span class="s">RAG pipelines, vector &amp; hybrid search, recall@k, MRR, nDCG, LLM-as-judge evaluation</span><span class="p">]</span></dd>
+          <dt>databases</dt><dd><span class="p">[</span><span class="s">B-trees, WAL / LSN, MVCC, ARIES recovery, ACID, race conditions (TOCTOU), PostgreSQL migrations, Redis (pub/sub, idempotency)</span><span class="p">]</span></dd>
+          <dt>knowledge_graphs</dt><dd><span class="p">[</span><span class="s">RDF, RDF-star, OWL, Turtle, graph query engines</span><span class="p">]</span></dd>
+          <dt>performance</dt><dd><span class="p">[</span><span class="s">SIMD (AVX-512, AVX2, SSE4.1, NEON, SVE2, WASM), sorting networks, branch-free code, Criterion benchmarks</span><span class="p">]</span></dd>
+          <dt>numerics</dt><dd><span class="p">[</span><span class="s">ULP accuracy, double-double arithmetic, special functions, automatic differentiation</span><span class="p">]</span></dd>
+          <dt>apis</dt><dd><span class="p">[</span><span class="s">Axum, gRPC (tonic, prost), REST / OpenAPI, JSON-RPC 2.0, SSE, WebSocket</span><span class="p">]</span></dd>
+          <dt>security</dt><dd><span class="p">[</span><span class="s">seccomp, AppArmor, cgroups, path-traversal checks, secret redaction, DoS limits, command filtering</span><span class="p">]</span></dd>
+          <dt>testing</dt><dd><span class="p">[</span><span class="s">proptest, regression (fail before / pass after), concurrent and end-to-end tests</span><span class="p">]</span></dd>
+          <dt>practices</dt><dd><span class="p">[</span><span class="s">root-cause analysis, ADRs, stacked PRs, code review, runbooks, AI-assisted development (Claude Code)</span><span class="p">]</span></dd>
+          <dt>frontend</dt><dd><span class="p">[</span><span class="s">React, Next.js</span><span class="p">]</span></dd>
+          <dt>tools</dt><dd><span class="p">[</span><span class="s">Git, Docker, Linux, Postman, Cursor</span><span class="p">]</span></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sec" id="education" aria-labelledby="edu-h">
+      <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" data-type>cat education.json</span></p>
+      <div class="out">
+        <h2 class="h" id="edu-h">Education</h2>
+        <div class="job"><h3>B.E. Computer Science and Engineering</h3><span class="when">2022 → 2026</span></div>
+        <p class="org"><b>Government College of Engineering</b> · Erode, Tamil Nadu · CGPA <span style="color:var(--amber)">8.6</span> / 10</p>
+      </div>
+    </section>
+
+    <section class="sec" id="contact" aria-labelledby="contact-h">
+      <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" data-type>./contact.sh --all</span></p>
+      <div class="out">
+        <h2 class="h" id="contact-h">Contact</h2>
+        <p class="lead" style="color:var(--ink)">Hiring for a backend or AI infrastructure role? Let's talk.</p>
+        <div class="links stagger">
+          <div class="row"><span class="k">email</span><span class="v" id="email">prasannasenthilkumaran05@gmail.com</span><button class="copy" id="copy-email" type="button">copy</button></div>
+          <a href="https://www.linkedin.com/in/prasanna2005/" target="_blank" rel="noopener"><span class="k">linkedin</span><span class="v">in/prasanna2005</span><span class="arr" aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Prasanna37github" target="_blank" rel="noopener"><span class="k">github</span><span class="v">Prasanna37github</span><span class="arr" aria-hidden="true">↗</span></a>
+          <a href="https://leetcode.com/u/prasanna2k05/" target="_blank" rel="noopener"><span class="k">leetcode</span><span class="v">prasanna2k05</span><span class="arr" aria-hidden="true">↗</span></a>
+          <a href="https://drive.google.com/file/d/1KlG3q7KXmbC9uxpF56Rs7edjCL5AZbVn/view?usp=sharing" target="_blank" rel="noopener"><span class="k">resume</span><span class="v">resume.pdf</span><span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="shell" aria-labelledby="shell-h">
+      <p class="cmd" aria-hidden="true"><span class="ps1">prasanna@agentic</span>:<span class="path">~</span>$ <span class="t" data-type>./try-me</span></p>
+      <div class="out">
+        <h2 class="h" id="shell-h">Try the shell</h2>
+        <div class="shell" id="shell-box">
+          <div class="sh-out" id="sh-out" role="log" aria-live="polite"></div>
+          <div class="sh-line">
+            <label for="sh-in"><span class="ps1">guest@prasanna</span>:<span class="path">~</span>$</label>
+            <input id="sh-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help and press Enter">
+          </div>
+        </div>
+        <p class="hint">try <kbd>help</kbd> <kbd>whoami</kbd> <kbd>skills</kbd> <kbd>sudo hire prasanna</kbd> · <kbd>Tab</kbd> completes · <kbd>↑</kbd> history</p>
+      </div>
+    </section>
+
+    <div class="exit"><span>[process exited with code 0]</span><span>© 2026 Prasanna S M · Tamil Nadu, India</span></div>
+  </main>
+</div>
+
+<div class="status" aria-hidden="true">
+  <span class="mode">NORMAL</span>
+  <span class="file-s" id="st-file">~/portfolio/whoami.md</span>
+  <span class="right"><span class="enc">utf-8 · unix</span><span class="clock" id="st-clock">--:--</span><span class="pct" id="st-pct">Top</span></span>
+</div>
 
 <script>
-  // Theme toggle (remembers choice)
-  (function () {
-    var root = document.documentElement, btn = document.getElementById('theme');
-    var saved = localStorage.getItem('theme');
-    if (saved) root.setAttribute('data-theme', saved);
-    function label() {
-      var dark = root.getAttribute('data-theme') === 'dark' ||
-        (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
-      btn.textContent = dark ? 'Light' : 'Dark';
+(function () {
+  var root = document.documentElement;
+  var motion = root.classList.contains('motion');
+  function $(q, el) { return (el || document).querySelector(q); }
+  function $$(q, el) { return Array.prototype.slice.call((el || document).querySelectorAll(q)); }
+
+  var LINKS = {
+    resume: 'https://drive.google.com/file/d/1KlG3q7KXmbC9uxpF56Rs7edjCL5AZbVn/view?usp=sharing',
+    github: 'https://github.com/Prasanna37github',
+    linkedin: 'https://www.linkedin.com/in/prasanna2005/',
+    leetcode: 'https://leetcode.com/u/prasanna2k05/'
+  };
+  var EMAIL = 'prasannasenthilkumaran05@gmail.com';
+
+  function copyText(text, ok, fail) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fail);
+    else fail();
+  }
+
+  /* Copy email button */
+  $('#copy-email').addEventListener('click', function () {
+    var btn = this;
+    function done(msg) { btn.textContent = msg; btn.classList.toggle('done', msg === 'copied ✓'); setTimeout(function () { btn.textContent = 'copy'; btn.classList.remove('done'); }, 1600); }
+    copyText(EMAIL, function () { done('copied ✓'); }, function () {
+      var r = document.createRange(); r.selectNodeContents($('#email'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done('selected');
+    });
+  });
+
+  /* Typing: elements marked data-type keep their text in the HTML (works without JS),
+     and are emptied and typed out only when motion is on. */
+  var typed = $$('[data-type]');
+  typed.forEach(function (el) { el.dataset.text = el.textContent; if (motion) el.textContent = ''; });
+  function type(el, done, speed) {
+    var text = el.dataset.text, i = 0;
+    el.classList.add('typing');
+    (function tick() {
+      el.textContent = text.slice(0, ++i);
+      if (i < text.length) setTimeout(tick, speed || 18 + Math.random() * 26);
+      else { el.classList.remove('typing'); if (done) done(); }
+    })();
+  }
+
+  /* Stagger index for list items */
+  $$('.stagger').forEach(function (list) { Array.prototype.forEach.call(list.children, function (el, i) { el.style.setProperty('--i', i); }); });
+
+  /* Hero boot sequence */
+  if (motion) {
+    var heroDone = false;
+    var seq = [
+      ['type', '#c-whoami'], ['show', '#h-name'], ['type', '#h-role', 30], ['show', '#h-bio'], ['show', '#h-actions'],
+      ['type', '#c-neo'], ['show', '#h-neo']
+    ];
+    (function run(i) {
+      if (heroDone) return;
+      if (i >= seq.length) { heroDone = true; $('#h-role').parentNode.classList.add('cursor'); return; }
+      var s = seq[i], el = $(s[1]);
+      if (s[0] === 'type') type(el, function () { setTimeout(function () { run(i + 1); }, 160); }, s[2]);
+      else { el.classList.add('show'); setTimeout(function () { run(i + 1); }, 200); }
+    })(0);
+    /* safety net: never leave the top half-hidden */
+    setTimeout(function () {
+      if (heroDone) return;
+      heroDone = true;
+      $$('#top .step').forEach(function (el) { el.classList.add('show'); });
+      $$('#top [data-type]').forEach(function (el) { el.textContent = el.dataset.text; el.classList.remove('typing'); });
+      $('#h-role').parentNode.classList.add('cursor');
+    }, 9000);
+  }
+
+  /* Sections: type the command when it scrolls into view, then show the output */
+  var secs = $$('.sec');
+  function reveal(sec, instant) {
+    if (sec.classList.contains('done') || (sec.dataset.busy && !instant)) return;
+    sec.dataset.busy = '1';
+    var t = $('[data-type]', sec);
+    function finish() {
+      if (sec.classList.contains('done')) return;
+      if (t) { t.textContent = t.dataset.text; t.classList.remove('typing'); }
+      sec.classList.add('done');
+      $$('.stagger', sec).forEach(function (list) { setTimeout(function () { list.classList.add('settled'); }, 120 + list.children.length * 60 + 600); });
     }
-    btn.addEventListener('click', function () {
-      var dark = root.getAttribute('data-theme') === 'dark' ||
-        (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
-      var next = dark ? 'light' : 'dark';
-      root.setAttribute('data-theme', next); localStorage.setItem('theme', next); label();
-    });
-    label();
-  })();
-
-  // Scroll reveal
-  (function () {
-    var els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    if (motion && t && !instant) type(t, function () { setTimeout(finish, 90); }, 16 + Math.random() * 14);
+    else finish();
+  }
+  if (!motion || !('IntersectionObserver' in window)) secs.forEach(function (s) { reveal(s, true); });
+  else {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12 });
-    els.forEach(function (e) { io.observe(e); });
-  })();
+      entries.forEach(function (e) { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+    secs.forEach(function (s) { io.observe(s); });
+  }
 
-  // Count-up stats
-  (function () {
-    var nums = document.querySelectorAll('[data-count]');
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target, target = +el.dataset.count, suffix = el.dataset.suffix || '', start = null;
-        function step(ts) {
-          if (!start) start = ts;
-          var p = Math.min((ts - start) / 900, 1);
-          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-        io.unobserve(el);
-      });
-    }, { threshold: 0.6 });
-    nums.forEach(function (n) { io.observe(n); });
-  })();
+  /* Active tab + vim status line */
+  var tabs = {};
+  $$('.tabs a').forEach(function (a) { tabs[a.getAttribute('href').slice(1)] = a; });
+  var files = { top: 'whoami.md', experience: 'experience.md', best: 'best-work.md', products: 'products/', summary: 'summary.md', work: 'work/', project: 'projects/', skills: 'skills.toml', education: 'education.json', contact: 'contact.sh', shell: 'try-me' };
+  function setCurrent(id) {
+    $$('.tabs a.active').forEach(function (a) { a.classList.remove('active'); });
+    var tabId = id === 'summary' ? 'products' : id === 'education' ? 'skills' : id;
+    if (tabs[tabId]) tabs[tabId].classList.add('active');
+    $('#st-file').textContent = '~/portfolio/' + (files[id] || id);
+  }
+  setCurrent('top');
+  if ('IntersectionObserver' in window) {
+    var nav = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) setCurrent(e.target.id); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    [$('#top')].concat(secs).forEach(function (s) { nav.observe(s); });
+  }
+  var ticking = false;
+  function onScroll() {
+    var max = root.scrollHeight - window.innerHeight, y = window.scrollY;
+    var pct = max > 0 ? Math.round(y / max * 100) : 0;
+    $('#st-pct').textContent = pct <= 0 ? 'Top' : pct >= 100 ? 'Bot' : pct + '%';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  function clock() { var d = new Date(); $('#st-clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  clock(); setInterval(clock, 30000);
 
-  // Skills filter
+  /* Interactive shell */
+  var out = $('#sh-out'), input = $('#sh-in'), hist = [], hi = 0;
+  function line(text, cls) { var d = document.createElement('div'); if (cls) d.className = cls; d.textContent = text; out.appendChild(d); }
+  function print(lines, cls) { lines.forEach(function (l) { line(l, cls); }); out.scrollTop = out.scrollHeight; }
+  function echo(cmd) {
+    var d = document.createElement('div');
+    var a = document.createElement('span'); a.className = 'ps1'; a.textContent = 'guest@prasanna';
+    var b = document.createElement('span'); b.className = 'path'; b.textContent = '~';
+    d.appendChild(a); d.appendChild(document.createTextNode(':')); d.appendChild(b); d.appendChild(document.createTextNode('$ ' + cmd));
+    out.appendChild(d);
+  }
+  function go(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (el.classList.contains('sec')) reveal(el, true);
+    el.scrollIntoView({ behavior: motion ? 'smooth' : 'auto' });
+  }
+  function open(name) { window.open(LINKS[name], '_blank', 'noopener'); return ['opening ' + name + ' …']; }
+  var CMDS = {
+    help: function () { return [
+      'available commands:',
+      '  whoami       who I am',
+      '  about        a short intro',
+      '  experience   jump to my experience',
+      '  best         the hardest problems I solved',
+      '  products     the products I work on',
+      '  projects     my own open-source projects',
+      '  summary      everything in one line',
+      '  skills       what I work with',
+      '  contact      how to reach me',
+      '  email        copy my email',
+      '  resume       open my resume',
+      '  github  linkedin  leetcode',
+      '  ls  pwd  date  echo  clear',
+      '  sudo hire prasanna'
+    ]; },
+    whoami: function () { return ['Prasanna S M', 'backend engineer for the agentic AI era · Bengaluru, India']; },
+    about: function () { return ['I build the data layer AI agents run on:', 'long-term agent memory, RAG retrieval, vector search,', 'and the database engine underneath.', 'Computer Scientist I at Nuvai AI Solutions.']; },
+    experience: function () { go('experience'); return ['Computer Scientist I @ Nuvai AI Solutions (Dec 2025 → present)', '↑ scrolled to experience']; },
+    best: function () { go('best'); return ['agent memory, agent tools, RAG races, a silent empty index, SIMD, billing', '↑ scrolled to best work']; },
+    summary: function () { go('summary'); return ['I build the backend AI agents depend on: memory, retrieval, tools,', 'sandboxes and the database underneath, and I make it correct.']; },
+    projects: function () { go('project'); return ['tailscale-file-transfer  drag and drop files between remote machines (open source)', 'prok                     LinkedIn-style networking platform', '↑ scrolled to projects']; },
+    products: function () { go('products'); return ['knowledge-graph-db  hybrid-db-engine  learning-platform  simd-math', 'agent-tool-server  agent-sandbox  billing-platform  admin-console  llm-sdk', '↑ scrolled to products']; },
+    skills: function () { go('skills'); return ['languages    C, Java, Python, Rust, TypeScript, SQL, Bash', 'agentic_ai   agent memory, multi-agent, MCP, sandboxing', 'databases    B-trees, WAL, MVCC, ARIES, PostgreSQL, Redis', 'performance  SIMD (AVX-512, NEON, WASM), Criterion', 'security     seccomp, AppArmor, cgroups, DoS limits', '↓ full list in skills.toml']; },
+    contact: function () { go('contact'); return ['email     ' + EMAIL, 'linkedin  in/prasanna2005', 'github    Prasanna37github']; },
+    email: function () { copyText(EMAIL, function () { print(['copied ✓ ' + EMAIL], 'hi'); }, function () { print([EMAIL]); }); return null; },
+    resume: function () { return open('resume'); },
+    github: function () { return open('github'); },
+    linkedin: function () { return open('linkedin'); },
+    leetcode: function () { return open('leetcode'); },
+    ls: function () { return ['experience.md  best-work.md  products/  work/  projects/  skills.toml  education.json  contact.sh  resume.pdf']; },
+    pwd: function () { return ['/home/prasanna/portfolio']; },
+    date: function () { return [new Date().toString()]; },
+    exit: function () { return ['nice try. this shell stays open. type help.']; },
+    neofetch: function () { go('top'); return ['↑ scrolled to the top']; }
+  };
+  function exec(raw) {
+    var cmd = raw.trim();
+    echo(cmd);
+    if (!cmd) { out.scrollTop = out.scrollHeight; return; }
+    hist.push(cmd); hi = hist.length;
+    var low = cmd.toLowerCase();
+    if (low === 'clear' || low === 'cls') { out.textContent = ''; return; }
+    if (/^sudo\s+hire/.test(low)) {
+      print(['[sudo] password for recruiter: ********', 'access granted ✓', 'opening an email to Prasanna …'], 'hi');
+      setTimeout(function () { location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Let\'s talk about a role'); }, 900);
+      return;
+    }
+    if (/^sudo\b/.test(low)) { print(['guest is not in the sudoers file. try: sudo hire prasanna'], 'err'); return; }
+    var name = low.split(/\s+/)[0];
+    if (name === 'echo') { print([cmd.slice(4).trim()]); return; }
+    if (name === 'cat' || name === 'cd' || name === 'open') { var key = (low.split(/\s+/)[1] || '').replace(/[\/.].*$/, ''); if (CMDS[key]) name = key; }
+    var f = CMDS[name];
+    if (f) { var r = f(); if (r) print(r); }
+    else print(['command not found: ' + name + '. type help to see what works.'], 'err');
+  }
+  print(['Welcome! This is a tiny working shell.', 'Type help and press Enter.'], 'dim');
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { exec(input.value); input.value = ''; }
+    else if (e.key === 'ArrowUp') { if (hi > 0) { hi--; input.value = hist[hi]; } e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { if (hi < hist.length - 1) { hi++; input.value = hist[hi]; } else { hi = hist.length; input.value = ''; } e.preventDefault(); }
+    else if (e.key === 'Tab' && input.value.trim()) {
+      var v = input.value.trim().toLowerCase();
+      var m = Object.keys(CMDS).concat(['clear', 'echo', 'sudo hire prasanna']).filter(function (k) { return k.indexOf(v) === 0; });
+      if (m.length === 1) input.value = m[0];
+      else if (m.length > 1) { echo(input.value); print([m.join('  ')], 'dim'); }
+      e.preventDefault();
+    }
+  });
+  $('#shell-box').addEventListener('click', function () { if (!window.getSelection().toString()) input.focus({ preventScroll: true }); });
+
+  /* Hero background: a tiny vector space. Points drift and link to close neighbours;
+     the cursor is the query and its 5 nearest neighbours light up, like vector search. */
   (function () {
-    var buttons = document.querySelectorAll('.filters button');
-    var chips = document.querySelectorAll('.chip');
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () {
-        buttons.forEach(function (x) { x.classList.remove('on'); });
-        b.classList.add('on');
-        var f = b.dataset.filter;
-        chips.forEach(function (c) { c.classList.toggle('dim', f !== 'all' && c.dataset.cat !== f); });
-      });
+    var stage = $('#top'), cv = $('#field');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d'), pts = [], W = 0, H = 0, ptr = null, raf = 0, visible = true, K = 5;
+    var cs = getComputedStyle(root), C = { green: cs.getPropertyValue('--green').trim(), cyan: cs.getPropertyValue('--cyan').trim(), font: cs.getPropertyValue('--mono').trim() };
+    function size() {
+      var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(80, Math.max(24, W * H / 13000)));
+      while (pts.length < n) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28, r: Math.random() * 1.2 + .9 });
+      pts.length = n; draw();
+    }
+    function step() {
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i]; p.x += p.vx; p.y += p.vy;
+        if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
+        if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
+      }
+    }
+    function draw() {
+      if (!W) return;
+      ctx.clearRect(0, 0, W, H);
+      var D2 = 110 * 110, i, j, p, q, dx, dy, d2;
+      ctx.lineWidth = 1; ctx.strokeStyle = C.green;
+      for (i = 0; i < pts.length; i++) for (j = i + 1; j < pts.length; j++) {
+        p = pts[i]; q = pts[j]; dx = p.x - q.x; dy = p.y - q.y; d2 = dx * dx + dy * dy;
+        if (d2 < D2) { ctx.globalAlpha = (1 - d2 / D2) * .12; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+      }
+      ctx.fillStyle = C.green; ctx.globalAlpha = .35;
+      for (i = 0; i < pts.length; i++) { p = pts[i]; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
+      if (ptr) {
+        var near = pts.map(function (p) { var a = p.x - ptr.x, b = p.y - ptr.y; return { p: p, d: a * a + b * b }; }).sort(function (a, b) { return a.d - b.d; }).slice(0, K);
+        ctx.strokeStyle = C.cyan; ctx.fillStyle = C.cyan;
+        near.forEach(function (n, rank) {
+          ctx.globalAlpha = .85 - rank * .12;
+          ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(ptr.x, ptr.y); ctx.lineTo(n.p.x, n.p.y); ctx.stroke(); ctx.setLineDash([]);
+          ctx.beginPath(); ctx.arc(n.p.x, n.p.y, n.p.r + 2.4, 0, 6.283); ctx.fill();
+        });
+        ctx.globalAlpha = 1; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(ptr.x, ptr.y, 6, 0, 6.283); ctx.stroke();
+        ctx.font = '11px ' + C.font; ctx.globalAlpha = .8;
+        ctx.fillText('query · top-' + K, ptr.x + 12, ptr.y - 10);
+      }
+      ctx.globalAlpha = 1;
+    }
+    function loop() { step(); draw(); raf = requestAnimationFrame(loop); }
+    function play() { if (!raf && motion && visible && !document.hidden) raf = requestAnimationFrame(loop); }
+    function pause() { cancelAnimationFrame(raf); raf = 0; }
+    stage.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var r = cv.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top };
+      if (!raf) draw();
     });
+    stage.addEventListener('pointerleave', function () { ptr = null; if (!raf) draw(); });
+    if ('ResizeObserver' in window) new ResizeObserver(size).observe(stage); else window.addEventListener('resize', size);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; visible ? play() : pause(); }).observe(stage);
+    document.addEventListener('visibilitychange', function () { document.hidden ? pause() : play(); });
+    size(); play();
   })();
-
-  // Copy email
-  (function () {
-    var btn = document.getElementById('copy'), text = document.getElementById('email').textContent;
-    btn.addEventListener('click', function () {
-      function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy email'; }, 1600); }
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { done('Copied ✓'); }, function () { done('Copy failed'); });
-      else done('Copy failed');
-    });
-  })();
-
-  // Highlight the section in view
-  (function () {
-    var links = document.querySelectorAll('nav a');
-    var map = {}; links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting && map[en.target.id]) {
-          links.forEach(function (a) { a.classList.remove('active'); });
-          map[en.target.id].classList.add('active');
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('section[id]').forEach(function (s) { io.observe(s); });
-  })();
+})();
 </script>
 </body>
 </html>
